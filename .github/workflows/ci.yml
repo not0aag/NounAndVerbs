@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Start server and check routes
+        run: |
+          npm start &
+          for i in $(seq 1 40); do
+            if curl -sf http://127.0.0.1:3000/ >/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          curl -sf http://127.0.0.1:3000/ | grep -q "Noun"
+          curl -sf http://127.0.0.1:3000/api/words | grep -q "किताब"
+          curl -sfI http://127.0.0.1:3000/images/book.webp | grep -q "200"

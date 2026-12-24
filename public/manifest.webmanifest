@@ -1,0 +1,18 @@
+{
+  "name": "Noun & Verbs Arena",
+  "short_name": "NounVerbs",
+  "description": "Interactive Hindi noun and verb grammar trainer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#2c3e50",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
